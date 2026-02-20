@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Venues{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>Venues</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('venue_new') }}" class="btn btn-primary">+ New Venue</a>
+        </div>
+    </div>
+
+    {% if venues|length > 0 %}
+        <div class="row">
+            {% for venue in venues %}
+                <div class="col-md-6 mb-4">
+                    <div class="card venue-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ venue.name }}</h5>
+                            <p class="card-text text-muted">📍 {{ venue.address }}</p>
+                            <p class="card-text">
+                                <strong>Capacity:</strong> {{ venue.capacity }} people
+                            </p>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    <strong>Events:</strong> {{ venue.events|length }}
+                                </small>
+                            </p>
+                        </div>
+                        <div class="card-footer bg-white border-top">
+                            <a href="{{ path('venue_show', {'id': venue.id}) }}" class="btn btn-sm btn-info">View</a>
+                            <a href="{{ path('venue_edit', {'id': venue.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <form method="post" action="{{ path('venue_delete', {'id': venue.id}) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ venue.id) }}">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info" role="alert">
+            No venues found. <a href="{{ path('venue_new') }}">Create one</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

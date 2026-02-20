@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ venue.name }}{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title">{{ venue.name }}</h2>
+                    <hr>
+                    <div class="mb-3">
+                        <strong>Address:</strong><br>
+                        📍 {{ venue.address }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Capacity:</strong><br>
+                        {{ venue.capacity }} people
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Events at this Venue</h5>
+                </div>
+                <div class="card-body">
+                    {% if venue.events|length > 0 %}
+                        <div class="list-group">
+                            {% for event in venue.events %}
+                                <a href="{{ path('event_show', {'id': event.id}) }}" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">{{ event.title }}</h6>
+                                        <small class="badge bg-primary">{{ event.status }}</small>
+                                    </div>
+                                    <p class="mb-1">{{ event.startDate|date('Y-m-d H:i') }}</p>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No events scheduled at this venue.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Actions</h5>
+                    <div class="d-grid gap-2">
+                        <a href="{{ path('venue_edit', {'id': venue.id}) }}" class="btn btn-warning">Edit Venue</a>
+                        <form method="post" action="{{ path('venue_delete', {'id': venue.id}) }}" onsubmit="return confirm('Are you sure?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ venue.id) }}">
+                            <button type="submit" class="btn btn-danger w-100">Delete Venue</button>
+                        </form>
+                        <a href="{{ path('venue_index') }}" class="btn btn-secondary">Back to Venues</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
